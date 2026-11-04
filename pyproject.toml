@@ -1,0 +1,26 @@
+[build-system]
+requires = []
+build-backend = "build_backend"
+backend-path = ["."]
+
+[project]
+name = "modelfit"
+version = "0.1.0"
+description = "Offline GGUF model memory-fit and rough decode-speed estimator"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "modelfit contributors"}]
+dependencies = []
+
+[project.scripts]
+modelfit = "modelfit.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+modelfit = ["data/*.json"]

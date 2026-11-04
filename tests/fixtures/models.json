@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "table_id": "fixture",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "models": [
+    {"id":"tiny-1b","family":"fixture","parameters_b":1.1,"architecture":"fixture-transformer","native_context_tokens":32768,"context_lengths":[2048,4096,8192,32768],"layers":16,"kv_heads":4,"head_dim":64,"variants":[{"quantization":"Q4_K_M","size_bytes":1100000000,"max_context_tokens":32768,"quality_rank":70},{"quantization":"Q8_0","size_bytes":2000000000,"max_context_tokens":32768,"quality_rank":90}]},
+    {"id":"mid-7b","family":"fixture","parameters_b":7.0,"architecture":"fixture-transformer","native_context_tokens":32768,"context_lengths":[4096,8192,16384,32768],"layers":32,"kv_heads":8,"head_dim":128,"variants":[{"quantization":"Q4_K_M","size_bytes":4800000000,"max_context_tokens":32768,"quality_rank":80},{"quantization":"Q8_0","size_bytes":8600000000,"max_context_tokens":32768,"quality_rank":95}]},
+    {"id":"large-70b","family":"fixture","parameters_b":70.0,"architecture":"fixture-transformer","native_context_tokens":8192,"context_lengths":[2048,4096,8192],"layers":80,"kv_heads":8,"head_dim":128,"variants":[{"quantization":"Q4_K_M","size_bytes":40000000000,"max_context_tokens":8192,"quality_rank":80}]}
+  ]
+}
