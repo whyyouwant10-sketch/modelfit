@@ -38,7 +38,7 @@ def parse_size(value: str, *, allow_zero: bool = False) -> int:
         result = int((amount * _UNITS[(match.group(2) or "b").lower()]).to_integral_value(rounding=ROUND_FLOOR))
     except (InvalidOperation, KeyError):
         raise ValidationError(f"invalid size {value!r}") from None
-    if result < 0 or result > MAX_SIZE or (result == 0 and not allow_zero):
+    if result < 0 or result > MAX_SIZE or (result == 0 and (not allow_zero or amount != 0)):
         raise ValidationError(f"size {value!r} must be between 1 byte and 1 PiB")
     return result
 
