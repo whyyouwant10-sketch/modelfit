@@ -242,7 +242,10 @@ def update_table(source: str, output: Union[Path, str], *, sha256: Optional[str]
     digest = hashlib.sha256(raw).hexdigest()
     if sha256 is not None and digest != sha256:
         raise UpdateError(f"sha256 mismatch: expected {sha256}, got {digest}")
-    document = parse_table_bytes(raw)
+    try:
+        document = parse_table_bytes(raw)
+    except ValidationError as exc:
+        raise UpdateError(f"candidate table is invalid: {exc}") from None
     declared_source = document.get("source")
     if isinstance(declared_source, dict) and declared_source.get("sha256") != digest:
         raise UpdateError("table source.sha256 does not match the candidate bytes")
@@ -257,10 +260,12 @@ def update_table(source: str, output: Union[Path, str], *, sha256: Optional[str]
         raise UpdateError("output parent directory does not exist; create it explicitly before updating")
     lock_path = destination.with_name(destination.name + ".lock")
     temp_path: Optional[Path] = None
+    lock_acquired = False
     try:
         try:
             fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
             os.close(fd)
+            lock_acquired = True
         except FileExistsError:
             raise UpdateError(f"output is locked: {lock_path}") from None
         fd, name = tempfile.mkstemp(prefix=destination.name + ".", suffix=".tmp", dir=str(destination.parent))
@@ -282,8 +287,9 @@ def update_table(source: str, output: Union[Path, str], *, sha256: Optional[str]
                 temp_path.unlink()
             except OSError:
                 pass
-        try:
-            lock_path.unlink()
-        except OSError:
-            pass
+        if lock_acquired:
+            try:
+                lock_path.unlink()
+            except OSError:
+                pass
     return result

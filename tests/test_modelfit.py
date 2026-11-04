@@ -100,6 +100,21 @@ class TableTests(unittest.TestCase):
             self.assertTrue(result["dry_run"])
             self.assertFalse(destination.exists())
 
+    def test_invalid_update_and_existing_lock_preserve_destination(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "models.json"
+            destination.write_bytes(b"keep me")
+            bad_source = Path(directory) / "bad.json"
+            bad_source.write_text("{not json", encoding="utf-8")
+            with self.assertRaises(UpdateError):
+                update_table(str(bad_source), destination)
+            self.assertEqual(destination.read_bytes(), b"keep me")
+            lock = destination.with_name(destination.name + ".lock")
+            lock.write_text("held", encoding="utf-8")
+            with self.assertRaises(UpdateError):
+                update_table(str(FIXTURE), destination, sha256=hashlib.sha256(FIXTURE.read_bytes()).hexdigest())
+            self.assertEqual(lock.read_text(encoding="utf-8"), "held")
+
 
 class CLITests(unittest.TestCase):
     def run_cli(self, *args):
