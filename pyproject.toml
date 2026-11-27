@@ -13,6 +13,11 @@ license = {text = "MIT"}
 authors = [{name = "modelfit contributors"}]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/whyyouwant10-sketch/modelfit"
+Repository = "https://github.com/whyyouwant10-sketch/modelfit"
+Issues = "https://github.com/whyyouwant10-sketch/modelfit/issues"
+
 [project.scripts]
 modelfit = "modelfit.cli:main"
 
